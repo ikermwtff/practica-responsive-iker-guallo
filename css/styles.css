@@ -46,6 +46,7 @@ p {
     justify-content: space-between;
     align-items: center;
     position: relative;
+    flex-wrap: wrap;
 }
 
 .logo {
@@ -60,7 +61,15 @@ p {
 }
 
 #menu {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+:focus-visible, #menu:focus-visible + .icono {
+    outline: 3px solid #1976dc;
+    outline-offset: 4px;
 }
 
 .icono {
@@ -72,13 +81,11 @@ nav {
     display: none;
     flex-direction: column;
     gap: 20px;
-    position: absolute;
-    top: 100%;
-    left: 0;
+    position: static;
     width: 100%;
     padding: 20px;
     background-color: var(--negro);
-    z-index: 10;
+
 }
 
 #menu:checked ~ nav {
@@ -97,9 +104,10 @@ nav a:hover {
 
 /* Portada */
 .hero {
-    min-height: 75vh;
+    height: auto;
+    min-height: 70vh;
     background-color: var(--negro);
-    background-image: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.65)),
+    background-image: linear-gradient(90deg, #090909ed, #09090988),
         url('../imagenes/productos/producto1.webp');
     background-repeat: no-repeat;
     background-position: center;
@@ -112,7 +120,8 @@ nav a:hover {
 }
 
 .hero-contenido {
-    max-width: 620px;
+    max-width: 540px;
+    min-width: 0;
 }
 
 .etiqueta {
@@ -122,8 +131,18 @@ nav a:hover {
 }
 
 .hero h1 {
-    font-size: 42px;
+    font-size: clamp(34px, 10vw, 60px);
+    line-height: 1;
     margin: 20px 0;
+}
+
+.hero h1 span {
+    display: block;
+}
+
+.hero .etiqueta {
+    font-size: 13px;
+    letter-spacing: 2px;
 }
 
 .hero p {
@@ -145,6 +164,7 @@ nav a:hover {
 
 .boton:hover {
     background-color: #ffe779;
+    box-shadow: 0 4px 14px #0003;
 }
 
 /* Nosotros */
@@ -153,6 +173,7 @@ nav a:hover {
 }
 
 .nosotros {
+    text-align: left;
     background-color: white;
 }
 
@@ -230,9 +251,27 @@ nav a:hover {
     color: white;
 }
 
+.plan, .servicios .tarjeta, .servicios .contenido {
+    display: flex;
+    flex-direction: column;
+}
+
+.servicios .contenido {
+    flex-grow: 1;
+}
+
+.servicios .contenido a, .plan .boton {
+    margin-top: auto;
+}
+
 .plan {
+    align-items: center;
     padding: 24px;
     text-align: center;
+}
+
+.plan p {
+    margin: 0 0 16px;
 }
 
 .plan h3 {
@@ -260,6 +299,20 @@ nav a:hover {
 /* Reto 2: preguntas frecuentes */
 .preguntas {
     background-color: white;
+}
+
+summary {
+    font-weight: bold;
+    cursor: pointer;
+    transition: color .2s;
+}
+
+summary:hover, details[open] summary {
+    color: #825800;
+}
+
+.preguntas .contenedor-tarjeta {
+    align-items: flex-start;
 }
 
 /* Contacto */
@@ -307,6 +360,11 @@ footer a {
         width: 47%;
     }
 
+    .hero {
+        background-image: linear-gradient(90deg, #080808f2, #080808a8 43%, #08080814),
+            url('../imagenes/productos/producto1.webp');
+    }
+
     .contenedor-nosotros {
         flex-direction: row;
     }
@@ -318,7 +376,7 @@ footer a {
 
 /* Computadora */
 @media screen and (min-width: 1024px) {
-    .icono {
+    #menu, .icono {
         display: none;
     }
 
@@ -331,7 +389,11 @@ footer a {
     }
 
     .hero h1 {
-        font-size: 64px;
+        font-size: 76px;
+    }
+
+    .plan:not(.destacado) {
+        padding-top: 76px;
     }
 
     .tarjeta, .dato-contacto {
