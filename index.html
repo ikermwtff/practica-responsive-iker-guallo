@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <title>VOLT FIT</title>
+    <title>VOLT FIT | Gimnasio en Santo Domingo</title>
 </head>
 <body>
     <header id="inicio">
         <div class="encabezado">
             <a class="logo" href="#inicio">VOLT <span>FIT</span></a>
-            <input type="checkbox" id="menu">
+            <input type="checkbox" id="menu" aria-controls="navegacion">
             <label for="menu" class="icono">&#9776; Menú</label>
-            <nav>
+            <nav id="navegacion" aria-label="Principal">
                 <a href="#inicio">Inicio</a>
                 <a href="#nosotros">Nosotros</a>
                 <a href="#servicios">Servicios</a>
@@ -41,17 +41,17 @@
                     <p>VOLT FIT es un gimnasio pensado para quienes desean mejorar su condición física. Contamos con zonas de musculación, cardio y clases grupales, en un ambiente que te motiva a seguir avanzando.</p>
                     <a href="#servicios" class="boton">Conoce nuestros servicios</a>
                 </div>
-                <img src="imagenes/productos/nosotros.svg" alt="Zona de entrenamiento con pesas">
+                <img src="imagenes/portada/portada.jpeg" alt="Mancuernas de la zona de fuerza">
             </div>
         </section>
 
         <!-- Catálogo de servicios -->
         <section class="servicios" id="servicios">
             <h2>Nuestros servicios</h2>
-            <p>Encuentra tu manera de entrenar.</p>
+            <p>Fuerza y cardio desde $19.90 al mes. Clases grupales desde $29.90 al mes.</p>
             <div class="contenedor-tarjeta">
                 <article class="tarjeta">
-                    <img src="imagenes/productos/producto3.jpg" alt="Pesas y barras de musculación">
+                    <img src="imagenes/productos/producto3.webp" alt="Fila de mancuernas en el gimnasio">
                     <div class="contenido">
                         <h3>Musculación</h3>
                         <p>Desarrolla tu fuerza con máquinas, barras y pesas libres para todos los niveles.</p>
@@ -59,7 +59,7 @@
                     </div>
                 </article>
                 <article class="tarjeta">
-                    <img src="imagenes/productos/producto1.webp" alt="Caminadora para entrenamiento cardiovascular">
+                    <img src="imagenes/productos/producto1.webp" alt="Personas entrenando en las máquinas de cardio">
                     <div class="contenido">
                         <h3>Zona cardio</h3>
                         <p>Mejora tu resistencia con caminadoras, bicicletas y equipos cardiovasculares.</p>
@@ -80,14 +80,14 @@
         <!-- Reto 1: planes de membresía -->
         <section class="planes" id="planes">
             <h2>Elige tu plan</h2>
-            <p>Precios mensuales de referencia para este proyecto académico.</p>
+            <p>Membresías mensuales en dólares estadounidenses.</p>
             <div class="contenedor-tarjeta">
                 <article class="tarjeta plan">
                     <h3>Plan Base</h3>
                     <p class="precio">$19.90</p>
                     <p>Acceso a fuerza y cardio</p>
                     <p>Evaluación inicial</p>
-                    <a href="#contacto" class="boton">Elegir plan</a>
+                    <a href="#contacto" class="boton">Consultar Base</a>
                 </article>
                 <article class="tarjeta plan destacado">
                     <p class="etiqueta">RECOMENDADO</p>
@@ -95,14 +95,14 @@
                     <p class="precio">$29.90</p>
                     <p>Beneficios del plan Base</p>
                     <p>Acceso a clases grupales</p>
-                    <a href="#contacto" class="boton">Elegir plan</a>
+                    <a href="#contacto" class="boton">Consultar Volt</a>
                 </article>
                 <article class="tarjeta plan">
                     <h3>Plan Pro</h3>
                     <p class="precio">$39.90</p>
                     <p>Beneficios del plan Volt</p>
                     <p>Orientación personalizada</p>
-                    <a href="#contacto" class="boton">Elegir plan</a>
+                    <a href="#contacto" class="boton">Consultar Pro</a>
                 </article>
             </div>
         </section>
@@ -111,25 +111,25 @@
         <section class="preguntas" id="preguntas">
             <h2>Preguntas frecuentes</h2>
             <div class="contenedor-tarjeta">
-                <article class="tarjeta contenido">
-                    <h3>¿Necesito experiencia?</h3>
+                <details class="tarjeta contenido">
+                    <summary>¿Necesito experiencia?</summary>
                     <p>No. Puedes empezar desde cero y recibir orientación inicial.</p>
-                </article>
-                <article class="tarjeta contenido">
-                    <h3>¿Qué debo llevar?</h3>
+                </details>
+                <details class="tarjeta contenido">
+                    <summary>¿Qué debo llevar?</summary>
                     <p>Ropa deportiva, calzado adecuado, una toalla y una botella de agua.</p>
-                </article>
-                <article class="tarjeta contenido">
-                    <h3>¿Cuál es el horario?</h3>
+                </details>
+                <details class="tarjeta contenido">
+                    <summary>¿Cuál es el horario?</summary>
                     <p>Lunes a viernes: 06:00 a 22:00. Fines de semana: 08:00 a 18:00 (horarios de ejemplo).</p>
-                </article>
+                </details>
             </div>
         </section>
 
         <!-- Contacto -->
         <section class="contacto" id="contacto">
             <h2>Contáctanos</h2>
-            <p>Estamos para ayudarte. Datos de demostración.</p>
+            <p>Proyecto académico. Los precios, horarios y datos de contacto son de ejemplo.</p>
             <address class="contenedor-contacto">
                 <div class="dato-contacto">
                     <img src="imagenes/iconos/ubicacion.svg" alt="Ubicación">
